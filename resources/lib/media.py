@@ -218,7 +218,7 @@ def getDatabaseName():
         elif installed_version == '21':
             return "MyVideos131.db"
         elif installed_version == '22':
-            return "MyVideos149.db"
+            return "MyVideos150.db"
     elif dbmode == 'Auto':
         autovideodb = settings('autovideodb')
         return (autovideodb + ".db")
@@ -898,7 +898,13 @@ def kodiCleanDB(force):
                 db.execute('DELETE FROM episode WHERE idFile=?',(idlist[a][0],))
                 db.execute('DELETE FROM musicvideo WHERE idFile=?',(idlist[a][0],))
             db.execute('DELETE FROM path WHERE strPath LIKE ?', (serverport,))
-            db.execute('DELETE FROM studio WHERE studio_id not in (SELECT studio_id FROM studio_link)') 
+            db.execute('DELETE FROM studio WHERE studio_id not in (SELECT studio_id FROM studio_link)')
+            db.execute('DELETE FROM actor_link WHERE media_type = ? and media_id not in (SELECT   \
+            idMovie from movie)', ('movie',))           # Added in version 2.2.3.1 
+            db.execute('DELETE FROM actor_link WHERE media_type = ? and media_id not in (SELECT   \
+            idEpisode from episode)', ('episode',))  
+            db.execute('DELETE FROM actor_link WHERE media_type = ? and media_id not in (SELECT   \
+            idShow from tvshow)', ('tvshow',))          # Added in version 2.2.3.1 
             mgenlog ='Kodi database Mezzmo data cleared.'
             mgenlogUpdate(mgenlog, 'yes')
             curf.close()
@@ -907,13 +913,19 @@ def kodiCleanDB(force):
             if cleartype != 'false': 
                 msgdialogprogress.update(70, translate(30460) + '70%')
                 xbmc.sleep(1000) 
-        except db.OperationalError:        
-            mgenlog = translate(30444)
+        except db.OperationalError as e:
+            if 'locked' in str(e):                     # Added in version 2.2.3.1
+                mgenlog = translate(30834)
+            else:  
+                mgenlog = translate(30444)
+                printexception()                       # Added in version 2.2.3.1
             mgenlogUpdate(mgenlog)
             name = xbmcaddon.Addon().getAddonInfo('name')
             icon = xbmcaddon.Addon().getAddonInfo("path") + '/resources/icon.png'
             xbmcgui.Dialog().notification(name, mgenlog, icon)
-            db.close()
+            db.commit()                                # Added in version 2.2.3.1  
+            db.close()                                 # Added in version 2.2.3.1 
+            settings('kodiclean', 'false')             # Added in version 2.2.3.1 
             return  
 
         try: 

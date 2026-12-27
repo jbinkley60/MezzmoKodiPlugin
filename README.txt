@@ -1,3 +1,13 @@
+2.2.3.1 12/26/2026
+
+- Fixed minor bug impacting the new last played item feature in v2.2.2.8 where if the last item in the
+list was the only unplayed item, this feature would not position on it.  This was due to not counting 
+the parent .. item in the playlist so it stopped checking one item short of the entire list
+- Bumped Video database number to 150 to match Piers update
+- Added clearing of orphaned actor_link records during daily sync due to specific media types being 
+deleted leaving orphaned records
+- Improved error handling and logging for detecting locked Kodi database when cleaning or syncing. 
+
 2.2.3.0 10/23/2026
 
 - Added new MPG delay detection setting to fix issue with intermittent startskip not working due to 
@@ -8,9 +18,9 @@ additional InfoLabels input validation checking in Kodi.
 - Cleaned up / reduced / improved some Kodi logging
 - Improved Plex and other UPnP artwork handling by now parsing XML for both posters and backdrops vs. 
 previously only backdrops.
-- Improved metadata parsing for some UPnP serves including Jellyfin and others
+- Improved metadata parsing for some UPnP servers including Jellyfin and others
 - Fixed long standing bug where on occasion when manually adding a new UPnP server the server IP address
-would be presented as the default value for the serve port number instead of the correct port number. 
+would be presented as the default value for the server port number instead of the correct port number. 
 
 2.2.2.9 9/10/2026
 - Added additional Daily Sync stats menu item to only display full sync logs for easier tracking of the

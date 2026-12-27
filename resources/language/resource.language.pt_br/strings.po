@@ -860,6 +860,10 @@ msgctxt "#30833"
 msgid "Video Detection Delay for MPG files 0-10 (secs)"
 msgstr "Atraso na detecção de vídeo para arquivos MPG: 0–10 (segundos)"
 
+msgctxt "#30834"
+msgid "Kodi database is locked and could not be cleared. Cleaning and sync aborted."
+msgstr "O banco de dados do Kodi está bloqueado e não pôde ser limpo. A limpeza e a sincronização foram abortadas."
+
 msgctxt "#30501"
 msgid "Set bookmark delay 0-60 secs behind current playback position when restarting playback from a bookmark."
 msgstr "Defina um atraso de 0 a 60 segundos em relação à posição atual de reprodução ao retomar a reprodução a partir de um marcador."

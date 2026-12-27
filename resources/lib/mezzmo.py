@@ -1842,15 +1842,17 @@ def handleSearch(content, contenturl, objectID, term, reqcount = 1000, albumsrch
 
     if searchcontrol2 == 'movieset' and media.settings('autonext') == 'true':  
         xbmc.sleep(300)
-        num_items = xbmc.getInfoLabel('Container.NumItems')
+        num_items = xbmc.getInfoLabel('Container.NumAllItems')
         win = xbmcgui.Window(xbmcgui.getCurrentWindowId())
         focusid = win.getFocusId()
         #xbmc.log('Mezzmo focus id is: ' + str(focusid), xbmc.LOGINFO)
         for i in range(1, int(num_items)):
             itemget = f'Container.ListItemAbsolute({i}).PlayCount'
             fpcount = xbmc.getInfoLabel(itemget)
+            #xbmc.log('Mezzmo focus position is: ' + str(i), xbmc.LOGINFO)
             if len(fpcount) == 0:
                 itemfocus = f'Control.SetFocus({focusid}, {i}, absolute)'
+                #xbmc.log('Mezzmo setting focus position: ' + str(i), xbmc.LOGINFO)
                 xbmc.executebuiltin(itemfocus)
                 break
     xbmc.log('Mezzmo searchcontrol2 is: ' + searchcontrol2, xbmc.LOGDEBUG)
