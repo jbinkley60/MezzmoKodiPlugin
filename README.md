@@ -24,4 +24,4 @@ An addon for Kodi (XBMC) to browse/search Mezzmo media server and view rich meta
 - Play music
 - View Photos
 
-<img src="http://www.conceiva.com/images/moviedetails.png" width="100%">
+<img src="https://github.com/jbinkley60/MezzmoKodiPlugin/blob/master/resources/thumb.png" width="100%">
